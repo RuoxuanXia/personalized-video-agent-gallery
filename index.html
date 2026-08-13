@@ -3,143 +3,45 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Topic × Game × Behavior 个性化视频生成结果画廊"
-    />
-    <title>Personalized Video Agent Gallery</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <meta name="description" content="Topic × 小游戏 × 行为偏好的全部个性化视频 Case" />
+    <title>All Video Cases</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <header class="hero">
-      <nav class="topbar">
-        <a class="brand" href="#">PVA<span>Gallery</span></a>
-        <div class="nav-meta">
-          <span>Route B · V5</span>
-          <span class="live-dot">960 cases complete</span>
-        </div>
-      </nav>
-
-      <div class="hero-copy">
-        <p class="eyebrow">PERSONALIZED VIDEO AGENT</p>
-        <h1>从用户兴趣到<br /><em>可验证的个性化视频</em></h1>
-        <p class="lede">
-          浏览 24 个用户兴趣 Topic、20 款小游戏与两种行为偏好共同构成的
-          2 × 20 × 24 全因子结果。
-        </p>
+    <header class="page-header">
+      <div>
+        <h1>全部 Case</h1>
+        <p id="result-count">正在加载…</p>
       </div>
 
-      <div class="stats" aria-label="批次统计">
-        <div><strong>960</strong><span>最终视频</span></div>
-        <div><strong>24</strong><span>用户 Topic</span></div>
-        <div><strong>20</strong><span>小游戏</span></div>
-        <div><strong>2</strong><span>行为偏好</span></div>
-        <div><strong>100%</strong><span>QA 通过</span></div>
+      <div class="filters" aria-label="筛选全部 Case">
+        <label>
+          <span>搜索</span>
+          <input id="search" type="search" placeholder="Topic、小游戏或 Case ID" />
+        </label>
+        <label>
+          <span>Topic</span>
+          <select id="topic-filter"><option value="">全部 Topic</option></select>
+        </label>
+        <label>
+          <span>小游戏</span>
+          <select id="game-filter"><option value="">全部小游戏</option></select>
+        </label>
+        <label>
+          <span>行为偏好</span>
+          <select id="behavior-filter">
+            <option value="">全部行为偏好</option>
+            <option value="cognitive_mastery">策略掌控型</option>
+            <option value="sensory_release">即时爽感型</option>
+          </select>
+        </label>
       </div>
     </header>
 
     <main>
-      <section class="featured" aria-labelledby="featured-title">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">BEHAVIOR A/B</p>
-            <h2 id="featured-title">同一 Topic × 同一游戏，行为偏好如何改变 Hook</h2>
-          </div>
-          <span class="feature-chip">Topic 04 · 巴西体育剧情与评论</span>
-        </div>
-
-        <div class="comparison-grid">
-          <article class="video-card featured-card">
-            <div class="video-frame">
-              <video controls preload="metadata" poster="cm_t04_g1002264.jpg">
-                <source src="cm_t04_g1002264.mp4" type="video/mp4" />
-              </video>
-              <span class="behavior-badge mastery">策略掌控型</span>
-            </div>
-            <div class="card-copy">
-              <h3>Mistura de Frutas</h3>
-              <p>强调判断、蓄势与关键决策，镜头节奏更克制，反馈集中在行动落点。</p>
-              <div class="metrics"><span>25.5s</span><span>Handoff 0.996</span><span>−14 LUFS</span></div>
-            </div>
-          </article>
-
-          <article class="video-card featured-card">
-            <div class="video-frame">
-              <video controls preload="metadata" poster="sr_t04_g1002264.jpg">
-                <source src="sr_t04_g1002264.mp4" type="video/mp4" />
-              </video>
-              <span class="behavior-badge release">即时爽感型</span>
-            </div>
-            <div class="card-copy">
-              <h3>Mistura de Frutas</h3>
-              <p>强调颜色、碰撞与连续反馈，音乐、旁白和事件音效形成更密集的感官节奏。</p>
-              <div class="metrics"><span>25.5s</span><span>Handoff 0.996</span><span>−14 LUFS</span></div>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section class="catalog" aria-labelledby="catalog-title">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">FULL FACTORIAL CATALOG</p>
-            <h2 id="catalog-title">960 条生成结果索引</h2>
-          </div>
-          <p id="result-count" class="result-count">正在加载…</p>
-        </div>
-
-        <div class="filters">
-          <label>
-            <span>搜索</span>
-            <input id="search" type="search" placeholder="Topic、游戏名或 Case ID" />
-          </label>
-          <label>
-            <span>Topic</span>
-            <select id="topic-filter"><option value="">全部 24 个 Topic</option></select>
-          </label>
-          <label>
-            <span>小游戏</span>
-            <select id="game-filter"><option value="">全部 20 款小游戏</option></select>
-          </label>
-          <label>
-            <span>行为偏好</span>
-            <select id="behavior-filter">
-              <option value="">全部行为偏好</option>
-              <option value="cognitive_mastery">策略掌控型</option>
-              <option value="sensory_release">即时爽感型</option>
-            </select>
-          </label>
-        </div>
-
-        <div id="case-grid" class="case-grid" aria-live="polite"></div>
-        <button id="load-more" class="load-more" type="button">加载更多</button>
-      </section>
-
-      <section class="pipeline" aria-labelledby="pipeline-title">
-        <p class="eyebrow">EXECUTABLE MULTI-AGENT PIPELINE</p>
-        <h2 id="pipeline-title">每条视频都保留生成轨迹与质量证据</h2>
-        <div class="pipeline-row">
-          <span>Topic–Game Compatibility</span><b>→</b>
-          <span>Creative Director</span><b>→</b>
-          <span>Seedance Producer</span><b>→</b>
-          <span>Boundary Compiler</span><b>→</b>
-          <span>Audio & CTA</span><b>→</b>
-          <span>Verifier & Repair</span>
-        </div>
-      </section>
+      <div id="case-grid" class="case-grid" aria-live="polite"></div>
     </main>
 
-    <footer>
-      <p>Personalized Video Agent · Research Gallery</p>
-      <p>Generated for Brazilian audiences · PT-BR voice & creative direction</p>
-    </footer>
-
-    <script src="app.js" defer></script>
+    <script src="app.js?v=2" defer></script>
   </body>
 </html>
